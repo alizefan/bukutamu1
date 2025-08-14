@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Buku Tamu — 3Code</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QR Code lib -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body class="bg-cover bg-center min-h-screen" 
+      style="background-image: url('bg.jpg');">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-20 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <h1 class="text-xl md:text-2xl font-bold text-slate-900">📖 Buku Tamu 3Code</h1>
+      <div class="flex items-center gap-3">
+        <a href="slideshow.php" class="hidden sm:inline-block px-4 py-2 rounded bg-purple-600 text-white hover:bg-purple-700">🎞️ Slideshow</a>
+        <button id="btnQR" class="px-4 py-2 rounded border border-slate-300 hover:bg-slate-100">QR</button>
+        <a href="admin/login.php" class="px-4 py-2 rounded bg-slate-900 text-white hover:bg-slate-800">Admin</a>
+      </div>
+    </div>
+  </header>
+
+<main class="max-w-6xl mx-auto p-6 md:p-10 space-y-12">
+
+  <!-- Form Section -->
+  <section class="bg-white/90 backdrop-blur-lg rounded-3xl shadow-lg p-8 border border-slate-100">
+    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+      ✍️ <span>Isi Buku Tamu</span>
+    </h2>
+    <form action="submit.php" method="POST" enctype="multipart/form-data" class="space-y-6">
+      <div>
+        <label class="block text-sm font-semibold mb-2">Nama</label>
+        <input name="name" required
+          class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-300 focus:border-blue-400 transition"
+          placeholder="Nama Anda">
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-2">Pesan</label>
+        <textarea name="message" rows="3"
+          class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-300 focus:border-blue-400 transition"
+          placeholder="Tulis pesan singkat..."></textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold mb-2">Media (opsional)</label>
+        <input type="file" name="media" accept="image/*,video/*,audio/*"
+          class="w-full border border-slate-200 rounded-xl px-4 py-3 cursor-pointer file:mr-4 file:py-2 file:px-4
+                 file:rounded-lg file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+        <p class="text-xs text-slate-500 mt-2">Foto/Video/Audio. Maks 20 MB.</p>
+        <div id="preview" class="mt-4 rounded-xl overflow-hidden"></div>
+      </div>
+      <button
+        class="w-full bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600
+               text-white rounded-xl py-3 font-medium shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition">
+        🚀 Kirim
+      </button>
+    </form>
+  </section>
+
+  <!-- Live Feed Section -->
+  <section class="bg-white/90 backdrop-blur-lg rounded-3xl shadow-lg p-8 border border-slate-100">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold flex items-center gap-2">📡 Live Feed</h2>
+      <span id="tick" class="text-xs text-slate-500 italic">memuat…</span>
+    </div>
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  
+
+</main>
+
+<!-- <div class="max-w-md mx-auto p-6 bg-white shadow-lg rounded-lg">
+  <h1 class="text-2xl font-bold mb-4 text-center">Tanda Tangan Kehadiran</h1>
+  <input id="nama" type="text" placeholder="Nama Anda" class="border p-2 rounded w-full mb-4">
+
+  <canvas id="signature-pad" class="border w-full h-48 rounded bg-gray-50"></canvas>
+  <div class="flex gap-2 mt-2">
+    <button id="clear" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Bersihkan</button>
+    <button id="save" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">Kirim</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+<script>
+const canvas = document.getElementById('signature-pad');
+const ctx = canvas.getContext('2d');
+const signaturePad = new SignaturePad(canvas);
+
+document.getElementById('clear').addEventListener('click', () => signaturePad.clear());
+
+document.getElementById('save').addEventListener('click', async () => {
+  const nama = document.getElementById('nama').value.trim();
+  if (!nama) return alert('Masukkan nama terlebih dahulu!');
+  if (signaturePad.isEmpty()) return alert('Tanda tangan belum diisi!');
+  
+  const dataURL = signaturePad.toDataURL('image/png');
+
+  const res = await fetch('api/simpan_ttd.php', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ nama, tanda_tangan: dataURL })
+  });
+
+  const result = await res.text();
+  alert(result);
+});
+</script> -->
+
+
+  <!-- QR Modal -->
+  <div id="qrWrap" class="hidden fixed inset-0 z-30 bg-black/50 p-4">
+    <div class="bg-white rounded-xl max-w-sm mx-auto p-5 relative">
+      <button id="closeQR" class="absolute right-3 top-3 text-slate-500 hover:text-slate-900">✕</button>
+      <h3 class="text-center font-semibold mb-3">Scan untuk isi Buku Tamu</h3>
+      <div id="qrcode" class="flex justify-center"></div>
+      <p class="text-center text-xs text-slate-500 mt-3 break-all" id="qrUrl"></p>
+    </div>
+  </div>
+
+  <script>
+    // Preview file
+const input = document.querySelector('input[type="file"]');
+const preview = document.getElementById('preview');
+input?.addEventListener('change', e => {
+  preview.innerHTML = "";
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  if (f.type.startsWith('image/')) {
+    const img = document.createElement('img');
+    img.src = url; img.className = "w-full max-h-60 object-cover rounded";
+    preview.appendChild(img);
+  } else if (f.type.startsWith('video/')) {
+    const v = document.createElement('video');
+    v.src = url; v.controls = true; v.className = "w-full rounded";
+    preview.appendChild(v);
+  } else if (f.type.startsWith('audio/')) {
+    const a = document.createElement('audio');
+    a.src = url; a.controls = true;
+    preview.appendChild(a);
+  }
+});
+
+// Live grid polling
+const grid = document.getElementById('grid');
+const tick = document.getElementById('tick');
+async function loadFeed() {
+  tick.textContent = 'memuat…';
+  const r = await fetch('api/list.php');
+  const data = await r.json();
+  grid.innerHTML = '';
+
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.className = "border rounded-lg p-3 hover:shadow transition bg-white";
+
+    let media = '';
+    if (item.media_type === 'image' && item.media_data) {
+      media = `<img src="${item.media_data}" class="w-full h-40 object-cover rounded mb-2">`;
+    } else if (item.media_type === 'video' && item.media_data) {
+      media = `<video src="${item.media_data}" class="w-full rounded mb-2" controls></video>`;
+    } else if (item.media_type === 'audio' && item.media_data) {
+      media = `<audio src="${item.media_data}" class="w-full mb-2" controls></audio>`;
+    }
+
+    card.innerHTML = `
+      ${media}
+      <div class="font-semibold">${item.name}</div>
+      <div class="text-sm text-slate-600 whitespace-pre-line">${item.message ?? ''}</div>
+      <div class="text-xs text-slate-400 mt-1">${item.created_at}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  tick.textContent = 'terkini';
+  setTimeout(() => tick.textContent = '', 1500);
+}
+
+loadFeed();
+setInterval(loadFeed, 4000);
+
+
+    // QR
+    const btnQR = document.getElementById('btnQR');
+    const qrWrap = document.getElementById('qrWrap');
+    const closeQR = document.getElementById('closeQR');
+    const qrUrl = document.getElementById('qrUrl');
+    let qr;
+    btnQR.addEventListener('click', () => {
+      qrWrap.classList.remove('hidden');
+      const url = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/') + 'index.php';
+      qrUrl.textContent = url;
+      document.getElementById('qrcode').innerHTML = '';
+      qr = new QRCode(document.getElementById("qrcode"), { text: url, width: 200, height: 200 });
+    });
+    closeQR.addEventListener('click', ()=> qrWrap.classList.add('hidden'));
+    qrWrap.addEventListener('click', (e)=> { if(e.target===qrWrap) qrWrap.classList.add('hidden'); });
+  </script>
+</body>
+</html>
